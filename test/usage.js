@@ -20,7 +20,7 @@ describe('\'Common Usage\'', function() {
       count += 1;
     });
     input.on('end', function() {
-      assert.equal(4, count); // has an empty newline.
+      assert.equal(3, count); // A final newline terminates the third line.
       done();
     });
   });
@@ -39,7 +39,7 @@ describe('\'Common Usage\'', function() {
     });
   });
   it('should handle lines longer then bufsize', function(done) {
-    var lengths = [1094, 1096, 1095, 1095, 0];
+    var lengths = [1094, 1096, 1095, 1095];
     var counts = [42, 1337, 314, 168];
     var linecount = 0;
     var fileinput = require('../');
@@ -53,7 +53,7 @@ describe('\'Common Usage\'', function() {
         }
       })
       .on('end', function() {
-        assert.equal(5, linecount);
+        assert.equal(4, linecount);
         done();
       });
   });
@@ -75,7 +75,7 @@ describe('\'Common Usage\'', function() {
         }
     });
     input.on('end', function() {
-      assert.equal(213, linecount);
+      assert.equal(212, linecount);
       done();
     });
   });
